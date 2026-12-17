@@ -6,6 +6,8 @@ The layers use the UV layouts of `BodyM.obj` and `headm.obj` exactly as supplied
 
 This is a revision of Attempt 4, based on the in-game groin screenshot. Attempt 4 is still in its own folder.
 
+**Use `BodyM_tattoo_layer_2048.png` for the body and `headm_tattoo_layer_2048x1024.png` for the head.** The game rejects images larger than 2048 pixels, so 2048 is the sharpest size it accepts.
+
 ## What changed from Attempt 4
 - **The V-blades hug the groin and dip into the inner thighs.**
   - Each V-blade no longer stops at the old waistband line. It now runs along the edge of the groin opening (the "wall" where the genital mesh attaches).
@@ -13,12 +15,14 @@ This is a revision of Attempt 4, based on the in-game groin screenshot. Attempt 
   - It then follows the crease of the groin down and dips into the inner thigh.
   - It ends in a sharp point at about mid-thigh, beside the leg spirals.
 - **The jockstrap area is no longer kept blank**, since no jockstrap is worn in game. Only the hands and feet stay clear.
-- **Sharper:** the main body layer is now **6144×6144** (Attempt 4's largest was 4096×4096). It is 7.4 MB, under the 8 MB limit.
+- **Built for the game's 2048 px limit:**
+  - The layers were rendered at three times the final size (6144×6144) and shrunk to exactly 2048×2048 with a sharp (Lanczos) filter and a light sharpening pass, so the edges stay crisp.
+  - Every fine detail is drawn at least about as wide as one pixel of the 2048 file (about 0.7 mm on the body), so it shows as a crisp line instead of smearing.
 - **More photoreal: "healed, new, and almost glows":**
-  - **Skin through the ink:** fine skin furrows and pores show through the ink as a faint milky haze, the way ink sits under real skin.
-  - **Pigment:** fine pigment grain and faint needle striations running along each band.
-  - **Outline:** a crisp outline with a slight hand-made wobble and natural variation in thickness.
+  - **Pigment:** grain and uneven packing in the ink, and faint needle striations running along each band.
+  - **Outline:** crisp, with a slight hand-made wobble and natural variation in thickness.
   - **Glow:** less plastic gloss and more inner glow. The cyan rims are brighter, there is a second, finer network of caustic light lines, and a soft halo.
+  - **Skin:** your skin map's shading still shows through the ink. Pores and the finest skin furrows (0.1–0.2 mm) are smaller than one pixel of a 2048 texture, so they are left out rather than turned into noise.
 - **Everything else is unchanged:** design, palette, neck and collar, pec curls, under-chest tips at the xiphoid, rib gills, arms, back and legs.
 
 | Area | Attempt 5 | Attempt 4 |
@@ -31,19 +35,14 @@ This is a revision of Attempt 4, based on the in-game groin screenshot. Attempt 
 ## Tattoo layers
 | Mesh | File | Size | Note |
 |------|------|------|------|
-| Body | `BodyM_tattoo_layer_6144.png` | 6144×6144, 7.41 MB | **Main file, the sharpest.** 256-colour palette PNG with transparency |
-| Body | `BodyM_tattoo_layer_4096.png` | 4096×4096, 3.37 MB | Same format. Use it if the app caps textures at 4096 |
-| Body | `BodyM_tattoo_layer_3328.png` | 3328×3328, 7.76 MB | Standard 32-bit RGBA PNG. Use it if the app won't read palette PNGs |
-| Body | `BodyM_tattoo_layer_2048.png`, `_1024.png`, `_843.png` | 2048, 1024, 843 | Standard RGBA, smaller and softer |
-| Head | `headm_tattoo_layer_3072x1536.png` | 3072×1536 | Sharpest head layer |
-| Head | `headm_tattoo_layer_2048x1024.png`, `_1125x563.png`, `_1024x512.png` | 2048×1024, 1125×563, 1024×512 | Same UVs, smaller |
+| Body | `BodyM_tattoo_layer_2048.png` | 2048×2048, 3.3 MB | **Use this one.** The largest size the game accepts |
+| Body | `BodyM_tattoo_layer_1024.png`, `_843.png` | 1024×1024, 843×843 | Smaller and softer |
+| Head | `headm_tattoo_layer_2048x1024.png` | 2048×1024 | **Use this one** |
+| Head | `headm_tattoo_layer_1125x563.png`, `_1024x512.png` | 1125×563, 1024×512 | Smaller |
 
-- **Which size:** use the 6144 body layer if the app accepts it. If it doesn't, try the 4096, then the 3328. The 843 file is much softer, because each of its pixels covers about 7×7 pixels of the 6144 file: see `preview/843_vs_6144.png`. Because UVs are 0–1, any size lines up.
-- **Palette PNG:**
-  - The 6144 and 4096 files are stored as 256-colour palette PNGs with full 8-bit alpha. That is what lets 6144×6144 fit under 8 MB.
-  - Most apps read them like any other PNG.
-  - The colour reduction is dithered and close to invisible next to the full-colour render (about 41 dB PSNR on the visible pixels).
-  - If the colours look wrong or the file is rejected, use the 3328 file. It is a normal RGBA PNG.
+- **Which size:** the 2048 files. The 843 file is much softer, because each of its pixels covers about 2.4×2.4 pixels of the 2048 file: see `preview/843_vs_2048.png`. Because UVs are 0–1, any size lines up.
+- **Format:** all are standard 32-bit RGBA PNGs, well under 8 MB.
+- **Larger sizes removed:** an earlier version of this folder had 6144, 4096 and 3328 px body files and a 3072×1536 head file. The game rejects anything over 2048 px, so they were removed. They are still in the repository history.
 - **Which mesh:** the body layer goes on the body mesh. The head layer goes on the head mesh. It only carries the top ends of the neck lines, just under the ears.
 - **Blending:** straight (non-premultiplied) alpha, meant for normal / "over" blending.
 - **Edges:** each layer extends a few pixels past the UV island edges, and colour bleeds into the fully transparent pixels. That stops dark fringes or seam lines when the app filters or mipmaps the texture.
@@ -85,9 +84,9 @@ Same palette as Attempts 2–4:
 - **Glow:** a soft glow and halo around the bands, stronger than in Attempt 4, with less glossy highlight.
 - **Bubbles:** glass bubbles with dark rims, white highlights and a cyan refraction crescent.
 - **Healed-ink realism:**
-  - Skin furrows and pores show through the ink. They are generated on the 3D body surface, so they run on without a break across the UV seams. Your skin map still adds its broad shading under the ink.
   - Slightly soft edges with a faint ink bleed.
   - Gently uneven ink density, pigment grain and needle striations.
+  - Your skin map's light and shade carried through the ink.
 
 ## Design decisions
 - **Groin edge:**
@@ -99,12 +98,13 @@ Same palette as Attempts 2–4:
 - **Left and right sides mirror each other.**
 
 ## Previews (`preview/`)
-- `turntable_layer_on_skin.png`: the 6144 layer over your skin (normal blending) on the supplied meshes, every 45°.
+All previews use the 2048 files on the supplied meshes, with the layer over your skin (normal blending).
+- `turntable_layer_on_skin.png`: every 45°.
 - `closeups_groin_inner_thigh.png`: the groin from the front, 3/4 and below, and the inner thigh with the other leg hidden.
-- `attempt4_vs_attempt5.png`, `attempt4_vs_attempt5_groin.png`: Attempt 4 and Attempt 5 side by side, full body and groin.
-- `detail_zoom_4_vs_5.png`: very close views comparing Attempt 4 (4096), Attempt 5 at 4096 and Attempt 5 at 6144.
-- `843_vs_6144.png`: the 843 px layer compared with the 6144 px layer.
+- `attempt4_vs_attempt5.png`, `attempt4_vs_attempt5_groin.png`: Attempt 4 and Attempt 5 side by side, full body and groin, both at 2048.
+- `detail_zoom_2048.png`: very close views of the Attempt 4 and Attempt 5 2048 files.
+- `843_vs_2048.png`: the 843 px layer compared with the 2048 px layer.
 - `closeups_torso.png`, `closeups_arms_legs.png`: closer views of the chest, side, back, neck, arms and legs.
 - `layer_uv_body.png`, `layer_uv_head.png`: the layers on a checkerboard, showing the transparency.
 
-The previews are rendered from the actual PNG files on the supplied meshes. The layers have not been tested inside the game.
+The layers have not been tested inside the game yet.
