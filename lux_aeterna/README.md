@@ -123,14 +123,19 @@ and sweep across both cheeks, the temples and the forehead.
 
 ![bold face](B_deep_field_incarnate/full_body_v2_bold_face/previews/B2_face_bright_dark.jpg)
 
-**Swap both files together.** The new rivers cross the neck join, so the new head and the new body layer only match
-each other. The new head with the v1 body layer leaves a cut along the jaw.
+**The head now comes as a layer**, like the body: wear the plain head 08 and put the head layer in the head overlay
+slot. The layer carries the cold face (nose, cheek and chin blush, ear flush, under-eye shade) and the star art, and is
+transparent elsewhere, so the head skin underneath shows through and adjusts with it.
+
+**Use the head layer and the body layer together.** The rivers cross the neck join, so the head only lines up with
+this body layer.
 
 | File | Use |
 |---|---|
-| `MALE_head08_cold_soft_ears_LUX_B_BOLD.png` | **Head overlay slot.** 2048×1024, 2.1 MB: the full cold head with the bold face painted in. Replaces the concept B head. |
+| `MALE_LUX_B_BOLD_head_layer_with_cold_face_blush.png` | **Head overlay slot, over the plain head 08.** 2048×1024 RGBA, 2.7 MB: the cold face (blush kept) + the face definition + the star art. **Recommended.** |
 | `MALE_LUX_B_FULLBODY_BOLD_celestial_layer_with_bites_blush_nails.png` | **Body overlay slot over skin 08.** 2048×2048 RGBA, 7.4 MB: the v1 full-body painting with the rivers carried up the neck, plus the v3 cold features (blushes, bites, black nails). |
-| `previews/` | The face in bright and dark light; before and after in dark light; close-ups of the face, the jaw join and the neck; the full body in bright and dark light. |
+| `MALE_head08_cold_soft_ears_LUX_B_BOLD.png` | The same face as a full head texture (2048×1024 RGB), for the old full-texture route only. Updated to match the layer. |
+| `previews/` | The face in bright and dark light; the face sharpened (before and after); before and after in dark light; close-ups of the face, the jaw join and the neck; the full body in bright and dark light; the head layer itself over a checkerboard. |
 
 What is painted on the face:
 
@@ -150,15 +155,35 @@ What is painted on the face:
   star clumps are kept off the nose, lids and lips. The scalp above the hairline is mostly left bare for the platinum
   hair.
 
+The face sharpened (in the head layer; see `B2_face_sharpened_before_after.jpg`):
+
+* Crisper features: the lids, nostrils, lips and ear folds get gentle extra local contrast. This fades out before the
+  neck join, so the join is unchanged.
+* A soft, cool lash line along the upper lids (strongest towards the outer corners), a faint lower line, a soft lid
+  crease and a small pearl highlight at the inner corners. No eyeliner wings.
+* Lips: a cooler, more even rose, a little deeper towards the inner edge and corners, with a soft highlight on the
+  lower lip. Matte, not metallic.
+* The orange inside of the open mouth is now a cool dusky rose that matches the cold lips.
+* The star clouds on the face (veils, filaments, iridescent rims) are a little crisper. The stars were already sharp.
+* Fixed: a white dotted line down the middle of the open mouth (UV gutter bleed in the old full texture). Also
+  removed: two faint grey streaks on the back of the head that came from the cold head texture.
+
 Checks (all passed):
 
-* Head: 2048×1024 RGB like the cold head. The eye-socket and mouth-interior islands are identical to the cold head
-  (difference 0). About 55% of the head texels changed compared with concept B.
-* Body: 2048×2048 RGBA, 7.4 MB, no hidden colour under zero alpha. Only the neck, shoulders and upper chest changed
-  (1.38 to 1.58 m above the floor). The rest of the layer, nails included, is identical to the v1 full-body layer.
-* Neck join: the worn colour difference across the seam averages 3.0 levels (95th percentile 10). That is within the
+* Head layer: 2048×1024 RGBA, 2.7 MB, no hidden colour under zero alpha. The checkerboard preview shows where it is
+  transparent; the scalp is almost entirely clear.
+* **Blush kept:** over the plain head 08, the nose, cheek and ear colours match the previous bold face (mean Lab
+  differences under 0.4).
+* Over the plain head 08, the layer matches the updated full texture to within ΔE 0.7 on average (95th percentile 1.6).
+  The plain head 08 used for this was your 35.jpg.
+* Body layer: 2048×2048 RGBA, 7.4 MB, no hidden colour under zero alpha. Only the neck, shoulders and upper chest
+  changed from v1 (1.38 to 1.58 m above the floor). The rest of the layer, nails included, is identical to the v1
+  full-body layer.
+* Neck join: the worn colour difference across the seam averages 2.9 levels (95th percentile 10). That is within the
   painting's own texel-to-texel variation on the body side (2.9, 95th percentile 11). Extreme close-ups of the seam
   show no line.
 
 Limitations: no emission or bloom, so in dim light the face reads as silver marbling, as the body does (see
-`B2_before_after_dark.jpg`). Not yet tested in-game. The v1 files stay in `full_body/` if you prefer the subtler face.
+`B2_before_after_dark.jpg`). Not yet tested in-game. The head layer is built against the plain head 08 (your 35.jpg);
+over a different head skin the cold face and lips will shift with it. The v1 files stay in `full_body/` if you prefer
+the subtler face.
