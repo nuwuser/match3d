@@ -60,6 +60,56 @@ read on pale skin), `03_nebula_filaments`, `04_galaxies`, `05_stardust`, `06_sta
 * **No hair asset was supplied.** The platinum hair is not shown.
 * **Not yet tested in-game.** The previews come from an offline renderer using the supplied meshes, with approximate
   lighting. For cleaner previews it averages the head/body normals at the neck join; the textures are unaffected.
-* The body continuation is **preliminary**: neck, collarbones, chest and back. Arms, hands, legs and feet are not
-  starred yet; they keep the v3 cold features.
+* For concepts A and C the body continuation is **preliminary**: neck, collarbones, chest and back. Arms, hands, legs
+  and feet are not starred yet; they keep the v3 cold features. **Concept B now has a full-body version** (below).
 * Nails stay the v3 black (pearl nails are an option). The VOID chest scars are not included (also an option).
+
+## Concept B · full body: the celestial being
+
+`B_deep_field_incarnate/full_body/` takes Deep Field Incarnate over the whole body: arms, hands, torso, legs and feet.
+
+![full body](B_deep_field_incarnate/full_body/previews/B_fullbody_bright.jpg)
+
+| File | Use |
+|---|---|
+| `MALE_LUX_B_FULLBODY_celestial_layer_with_bites_blush_nails.png` | **Body overlay slot over skin 08.** 2048×2048 RGBA, 7.4 MB: the full-body star painting plus the v3 cold features (blushes, bites, black nails). |
+| `MALE_head08_cold_soft_ears_LUX_B.png` | **Head overlay slot.** The concept B head, unchanged; copied here so the folder is complete. |
+| `previews/` | Full body in bright and dark light; torso, arms and legs; 12 close-ups; the UV workup. |
+
+What is painted:
+
+* **Two great galactic rivers in a double helix.**
+  * The front river starts on the back of the left hand, spirals up the left arm and sweeps across the chest to the
+    right hip. It then spirals down the right leg to the foot.
+  * The back river mirrors it: right hand, up the right arm, across the back, then down the left leg to the heel.
+  * Both are painted as star clouds: milky opalescent blue-white where thin, white and then peach-white in the dense
+    cores. They have lavender dust lanes, fine white filaments and iridescent thin-film rims (ice, periwinkle,
+    lavender, rose).
+* **Counter-strands** braid every limb the other way round. A fine star stream runs down the spine.
+* **Formations:**
+  * A grand spiral galaxy on the upper back and an inclined spiral on the abdomen.
+  * An interacting galaxy pair with a tidal bridge on the left thigh.
+  * A supernova-remnant shell on the lower back.
+  * Nebulae on the shoulders, forearms and a calf.
+  * Spirals on the flank, the arms, the calf and shin, the wrist, the backs of both hands and both feet.
+  * Six globular clusters and about 100 small deep-field galaxies.
+* **Stars:** 57 bright stars with diffraction spikes, about 140,000 fine stars, and an opal play-of-colour with a pearl
+  sheen over the whole painting.
+* **What stays:**
+  * The blushes (art is held back on them), all the bites and the black nails.
+  * Around the neck join the layer is identical to the original concept B layer, so it meets the concept B head
+    exactly as before.
+
+Checks (all passed):
+
+* 2048×2048 RGBA, 7.4 MB, no hidden colour under zero alpha.
+* Where there is no art, the layer is exactly the v3 cold features (alpha difference 0). The nails over skin 08 match
+  v3 exactly.
+* Around the neck join (texels within 3.5 cm of the seam), the worn result is identical to the shipped concept B layer.
+* The rivers and galaxies flow across UV seams and between neighbouring limbs without cut lines. Each river is built
+  from overlapping, softly weighted pieces, so where its arm and torso stretches meet they blend instead of switching.
+* About 70% of the body carries art at more than 20% opacity. Skin shows through everywhere.
+
+Limitations: the look relies on white-hot cores against silver-grey shadow, with no emission or bloom. In dim light it
+reads as silver marbling with fine stars (see `B_fullbody_dark.jpg`). Not yet tested in-game. The base skin's own grey
+crotch patch is left untouched.
