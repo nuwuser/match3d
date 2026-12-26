@@ -61,7 +61,8 @@ read on pale skin), `03_nebula_filaments`, `04_galaxies`, `05_stardust`, `06_sta
 * **Not yet tested in-game.** The previews come from an offline renderer using the supplied meshes, with approximate
   lighting. For cleaner previews it averages the head/body normals at the neck join; the textures are unaffected.
 * For concepts A and C the body continuation is **preliminary**: neck, collarbones, chest and back. Arms, hands, legs
-  and feet are not starred yet; they keep the v3 cold features. **Concept B now has a full-body version** (below).
+  and feet are not starred yet; they keep the v3 cold features. **Concept B now has a full-body version** (below),
+  and a **v2 with a bold face** to match the body (further below).
 * Nails stay the v3 black (pearl nails are an option). The VOID chest scars are not included (also an option).
 
 ## Concept B · full body: the celestial being
@@ -113,3 +114,51 @@ Checks (all passed):
 Limitations: the look relies on white-hot cores against silver-grey shadow, with no emission or bloom. In dim light it
 reads as silver marbling with fine stars (see `B_fullbody_dark.jpg`). Not yet tested in-game. The base skin's own grey
 crotch patch is left untouched.
+
+## Concept B · full body v2: the bold face
+
+`B_deep_field_incarnate/full_body_v2_bold_face/` gives the face as much of the painting as the body. In v1 the face
+kept concept B's fine deep field, which almost vanished in dim light. Now the body's galactic rivers climb the neck
+and sweep across both cheeks, the temples and the forehead.
+
+![bold face](B_deep_field_incarnate/full_body_v2_bold_face/previews/B2_face_bright_dark.jpg)
+
+**Swap both files together.** The new rivers cross the neck join, so the new head and the new body layer only match
+each other. The new head with the v1 body layer leaves a cut along the jaw.
+
+| File | Use |
+|---|---|
+| `MALE_head08_cold_soft_ears_LUX_B_BOLD.png` | **Head overlay slot.** 2048×1024, 2.1 MB: the full cold head with the bold face painted in. Replaces the concept B head. |
+| `MALE_LUX_B_FULLBODY_BOLD_celestial_layer_with_bites_blush_nails.png` | **Body overlay slot over skin 08.** 2048×2048 RGBA, 7.4 MB: the v1 full-body painting with the rivers carried up the neck, plus the v3 cold features (blushes, bites, black nails). |
+| `previews/` | The face in bright and dark light; before and after in dark light; close-ups of the face, the jaw join and the neck; the full body in bright and dark light. |
+
+What is painted on the face:
+
+* **The main river** rises from the left collarbone and up the left side of the neck. It crosses the left cheek beside
+  the eye, climbs the left temple and arcs over the forehead towards the right brow.
+* **A counter-strand** comes up from the right shoulder, the right side of the neck and the right cheek to the right
+  temple.
+* **A spiral galaxy** over the right brow, where the forehead arc curls in.
+* Both rivers are painted as on the body: milky blue-white star clouds with white cores, broad soft lavender dust
+  lanes, fine filaments and iridescent rims. On the face the clouds are rounder and the lanes broader than on the body,
+  so they read at a distance.
+* About 13,000 fine and mid stars spread over the face and neck together, so they carry on across the join. There are
+  three bright four-point stars (left cheek, forehead, right cheek) and the same opal play-of-colour and pearl sheen
+  as the body.
+* Concept B's own face galaxies and stars stay and sit on top of the rivers.
+* **Kept clear:** the eyes and eyelids, the lips, the nose blush and the ears. Art is held back on the blushes, and
+  star clumps are kept off the nose, lids and lips. The scalp above the hairline is mostly left bare for the platinum
+  hair.
+
+Checks (all passed):
+
+* Head: 2048×1024 RGB like the cold head. The eye-socket and mouth-interior islands are identical to the cold head
+  (difference 0). About 55% of the head texels changed compared with concept B.
+* Body: 2048×2048 RGBA, 7.4 MB, no hidden colour under zero alpha. Only the neck, shoulders and upper chest changed
+  (1.38 to 1.58 m above the floor). The rest of the layer, nails included, is identical to the v1 full-body layer.
+* Neck join: the worn colour difference across the seam averages 3.0 levels (95th percentile 10). That is within the
+  painting's own texel-to-texel variation on the body side (2.9, 95th percentile 11). Extreme close-ups of the seam
+  show no line.
+
+Limitations: no emission or bloom, so in dim light the face reads as silver marbling, as the body does (see
+`B2_before_after_dark.jpg`). Not yet tested in-game. The v1 files stay in `full_body/` if you prefer the subtler face.
