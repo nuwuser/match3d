@@ -5,7 +5,7 @@
    2048
   ],
   "mode": "RGBA",
-  "MB": 3.72,
+  "MB": 5.05,
   "rgb_under_zero_alpha_max": 0
  },
  "head_layer": {
@@ -14,37 +14,33 @@
    1024
   ],
   "mode": "RGBA",
-  "MB": 1.84,
+  "MB": 2.05,
   "rgb_under_zero_alpha_max": 0
  },
  "selfcheck_layer_over_base_vs_target": {
   "body": {
-   "MB": 3.72,
-   "max_abs_diff_p99": 0.63,
-   "max_abs_diff_max": 0.91,
-   "alpha_solid_pct": 26.6,
-   "alpha_any_pct": 53.1
+   "MB": 5.05,
+   "max_abs_diff_p99": 0.57,
+   "max_abs_diff_max": 0.87,
+   "alpha_solid_pct": 24.1,
+   "alpha_any_pct": 63.0,
+   "deep_night_texels_pct_of_skin": 29.5,
+   "deep_night_alpha_min": 142,
+   "deep_night_alpha_255_pct": 81.4
   },
   "head": {
-   "MB": 1.84,
-   "max_abs_diff_p99": 0.5,
-   "max_abs_diff_max": 0.91,
-   "alpha_solid_pct": 5.7,
-   "alpha_any_pct": 52.0
+   "MB": 2.05,
+   "max_abs_diff_p99": 0.49,
+   "max_abs_diff_max": 0.88,
+   "alpha_solid_pct": 5.5,
+   "alpha_any_pct": 53.7,
+   "deep_night_texels_pct_of_skin": 6.6,
+   "deep_night_alpha_min": 89,
+   "deep_night_alpha_255_pct": 82.7
   }
  },
  "body_nails_max_diff_vs_v3_cold_skin": 0.81,
- "body_texels_unchanged_from_v3_cold_skin_pct": 59.7,
- "neck_seam_colour_diff_levels": {
-  "lux_bold": {
-   "mean": 2.92,
-   "p95": 10.37
-  },
-  "nox": {
-   "mean": 3.15,
-   "p95": 6.67
-  }
- },
+ "body_texels_unchanged_from_v3_cold_skin_pct": 51.2,
  "blush_vs_sharpened_cold_face_no_art": {
   "nose tip blush": {
    "cold_face_Lab": [
@@ -69,7 +65,7 @@
    "nox_Lab": [
     86.0,
     7.7,
-    5.4
+    5.3
    ],
    "dE_mean": 0.06,
    "dE_p95": 0.15
@@ -115,6 +111,20 @@
    ],
    "dE_mean": 0.08,
    "dE_p95": 0.17
+  }
+ },
+ "neck_seam_colour_diff_levels": {
+  "lux_bold": {
+   "mean": 2.92,
+   "p95": 10.37
+  },
+  "nox_v1": {
+   "mean": 3.15,
+   "p95": 6.67
+  },
+  "nox_v2": {
+   "mean": 2.64,
+   "p95": 6.67
   }
  }
 }
