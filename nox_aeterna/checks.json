@@ -1,0 +1,120 @@
+{
+ "body_layer": {
+  "size": [
+   2048,
+   2048
+  ],
+  "mode": "RGBA",
+  "MB": 3.72,
+  "rgb_under_zero_alpha_max": 0
+ },
+ "head_layer": {
+  "size": [
+   2048,
+   1024
+  ],
+  "mode": "RGBA",
+  "MB": 1.84,
+  "rgb_under_zero_alpha_max": 0
+ },
+ "selfcheck_layer_over_base_vs_target": {
+  "body": {
+   "MB": 3.72,
+   "max_abs_diff_p99": 0.63,
+   "max_abs_diff_max": 0.91,
+   "alpha_solid_pct": 26.6,
+   "alpha_any_pct": 53.1
+  },
+  "head": {
+   "MB": 1.84,
+   "max_abs_diff_p99": 0.5,
+   "max_abs_diff_max": 0.91,
+   "alpha_solid_pct": 5.7,
+   "alpha_any_pct": 52.0
+  }
+ },
+ "body_nails_max_diff_vs_v3_cold_skin": 0.81,
+ "body_texels_unchanged_from_v3_cold_skin_pct": 59.7,
+ "neck_seam_colour_diff_levels": {
+  "lux_bold": {
+   "mean": 2.92,
+   "p95": 10.37
+  },
+  "nox": {
+   "mean": 3.15,
+   "p95": 6.67
+  }
+ },
+ "blush_vs_sharpened_cold_face_no_art": {
+  "nose tip blush": {
+   "cold_face_Lab": [
+    70.6,
+    22.8,
+    10.0
+   ],
+   "nox_Lab": [
+    70.6,
+    22.8,
+    10.0
+   ],
+   "dE_mean": 0.11,
+   "dE_p95": 0.21
+  },
+  "left cheek flush": {
+   "cold_face_Lab": [
+    86.0,
+    7.7,
+    5.4
+   ],
+   "nox_Lab": [
+    86.0,
+    7.7,
+    5.4
+   ],
+   "dE_mean": 0.06,
+   "dE_p95": 0.15
+  },
+  "right cheek flush": {
+   "cold_face_Lab": [
+    86.2,
+    7.9,
+    5.3
+   ],
+   "nox_Lab": [
+    86.2,
+    7.9,
+    5.3
+   ],
+   "dE_mean": 0.06,
+   "dE_p95": 0.15
+  },
+  "lips": {
+   "cold_face_Lab": [
+    62.4,
+    19.7,
+    4.7
+   ],
+   "nox_Lab": [
+    62.4,
+    19.7,
+    4.7
+   ],
+   "dE_mean": 0.08,
+   "dE_p95": 0.18
+  },
+  "ears": {
+   "cold_face_Lab": [
+    73.1,
+    14.0,
+    8.6
+   ],
+   "nox_Lab": [
+    73.1,
+    14.0,
+    8.6
+   ],
+   "dE_mean": 0.08,
+   "dE_p95": 0.17
+  }
+ }
+}
